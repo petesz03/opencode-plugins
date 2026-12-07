@@ -1,0 +1,42 @@
+{
+  "name": "opencode-btw",
+  "version": "0.1.0",
+  "description": "opencode v1 plugin: /btw asks a side question from the session's context without adding to the conversation (a backport of opencode v2's /btw)",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/index.ts",
+    "./tui": "./src/tui.tsx"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "smoke": "bun testing/tui-smoke.ts",
+    "smoke:server": "bun testing/server-smoke.ts"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.19.5",
+    "@opentui/core": "0.4.5",
+    "@opentui/keymap": "0.4.5",
+    "@opentui/solid": "0.4.5",
+    "@types/bun": "^1.2.0",
+    "@xterm/headless": "^6.0.0",
+    "solid-js": "^1.9.19",
+    "typescript": "^5.8.2"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@opentui/core": ">=0.4.5",
+    "@opentui/solid": ">=0.4.5",
+    "solid-js": "*"
+  },
+  "peerDependenciesMeta": {
+    "@opentui/core": { "optional": true },
+    "@opentui/solid": { "optional": true },
+    "solid-js": { "optional": true }
+  }
+}

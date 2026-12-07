@@ -1,0 +1,4 @@
+node_modules/
+# sandbox + scratch project created by testing/run-opencode.sh
+testing/opencode/
+testing/workspace/

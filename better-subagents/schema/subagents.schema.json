@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "better-subagents file",
+  "description": "Map of subagent name to subagent definition.",
+  "type": "object",
+  "properties": { "$schema": { "type": "string" } },
+  "additionalProperties": { "$ref": "#/definitions/subagent" },
+  "definitions": {
+    "subagent": {
+      "type": "object",
+      "required": ["definition"],
+      "additionalProperties": false,
+      "properties": {
+        "definition": { "type": "string", "description": "System prompt of the subagent." },
+        "delegate": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true,
+          "description": "Subagents this one may delegate to. Default: none."
+        },
+        "model": { "type": "string", "description": "provider/model. Default: the model of the calling session." },
+        "variant": { "type": "string", "description": "Model variant / thinking level, e.g. \"high\"." },
+        "thinking": { "type": "string", "description": "Alias of variant." },
+        "description": {
+          "type": "string",
+          "description": "When to use this subagent; shown to agents that can delegate to it. Default: first line of definition."
+        },
+        "mode": {
+          "enum": ["subagent", "primary", "all"],
+          "description": "subagent: only reachable by delegation or @mention. primary/all: also selectable as the main agent. Default: subagent."
+        },
+        "compact_token_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Compact the agent's session once a step's context reaches this many tokens. Default: the model's context window."
+        },
+        "temperature": { "type": "number" },
+        "steps": { "type": "integer", "minimum": 1, "description": "Maximum number of agentic steps." },
+        "color": { "type": "string", "description": "Hex code or theme color name." },
+        "show_in_menu": {
+          "type": "boolean",
+          "description": "Show in the TUI menus (Tab agent picker, @ mention list). When false it can still be delegated to. Default: true."
+        },
+        "disabled": { "type": "boolean", "description": "Keep the entry but do not register it." }
+      }
+    }
+  }
+}
